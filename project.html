@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FKJODGE COLLECTION</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+      }
+
+      .header-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 18px 40px;
+        background: #1a1a1a;
+        color: white;
+      }
+
+      .brand {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: #ff2d2d;
+        white-space: nowrap;
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        flex: 1;
+      }
+
+      .nav a {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.2s ease;
+      }
+
+      .nav a:hover {
+        color: #ff2d2d;
+      }
+
+      .signup-btn {
+        background: #ff2d2d;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 10px 18px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .hero {
+        position: relative;
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+          url("image 1 (4).png") center/cover no-repeat;
+        padding: 60px 20px 80px;
+      }
+
+      .hero-content {
+        width: min(760px, 100%);
+        text-align: center;
+        color: #fff;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 4rem);
+        line-height: 1.2;
+        font-weight: 700;
+      }
+
+      .hero h2 {
+        margin: 30px 0 0;
+        font-size: clamp(1rem, 2vw, 1.5rem);
+        font-weight: 400;
+        color: #f3f3f3;
+      }
+
+      .email-box {
+        margin-top: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .email-box input {
+        width: min(440px, 100%);
+        padding: 16px 18px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        outline: none;
+      }
+
+      .email-box input::placeholder {
+        color: #d8d8d8;
+      }
+
+      .cta-btn {
+        background: #ff2d2d;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 16px 24px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .trending-section {
+        background: #121212;
+        padding: 40px 20px 60px;
+      }
+
+      .trending-header {
+        color: #fff;
+        font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+        font-weight: 700;
+        margin: 0 0 12px;
+      }
+
+      .trending-image {
+        display: block;
+        width: 100%;
+        max-width: 1100px;
+        height: auto;
+        margin: 0 auto;
+        border-radius: 12px;
+      }
+
+      .join-wrap {
+        background: #121212;
+        padding: 30px 20px 40px;
+      }
+
+      .join-header {
+        margin: 0 0 18px;
+        color: #fff;
+        text-align: left;
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        max-width: 1200px;
+        margin-left: 0;
+      }
+
+      .join-row {
+        display: flex;
+        gap: 24px;
+        align-items: stretch;
+        max-width: 1200px;
+      }
+
+      .join-section {
+        background: #d90429;
+        padding: 46px 20px 56px;
+        flex: 1;
+        min-height: 220px;
+        border-radius: 0;
+      }
+
+      .join-note {
+        max-width: 920px;
+        margin: 0;
+        color: #fff;
+        text-align: left;
+        font-size: clamp(1rem, 2vw, 1.4rem);
+        line-height: 1.6;
+      }
+
+      .join-note strong {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1.1em;
+        font-weight: 600;
+      }
+
+      .brand-section {
+        background: #121212;
+        padding: 0 20px 60px;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 40px;
+        max-width: 1200px;
+      }
+
+      .brand-copy {
+        flex: 1;
+      }
+
+      .service-box {
+        background: transparent;
+        padding: 0;
+        width: 220px;
+        min-height: 190px;
+      }
+
+      .service-box h4 {
+        margin: 0 0 18px;
+        color: #fff;
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+      }
+
+      .service-box a {
+        display: block;
+        margin-bottom: 10px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+
+      .quick-links-box {
+        background: transparent;
+        padding: 0;
+        width: 220px;
+        min-height: 190px;
+      }
+
+      .quick-links-box h4 {
+        margin: 0 0 18px;
+        color: #fff;
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+      }
+
+      .quick-links-box a {
+        display: block;
+        margin-bottom: 12px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+
+      .connect-box {
+        background: transparent;
+        padding: 0;
+        width: 220px;
+        min-height: 190px;
+      }
+
+      .connect-box h4 {
+        margin: 0 0 18px;
+        color: #fff;
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+      }
+
+      .connect-icons {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .connect-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 0;
+        background: transparent;
+        color: #fff;
+        text-decoration: none;
+        font-weight: 900;
+        font-size: 1.3rem;
+        line-height: 1;
+      }
+
+      .brand-heading {
+        color: #ff2d2d;
+        font-size: clamp(1.8rem, 3vw, 2.8rem);
+        font-weight: 700;
+        margin: 0 0 12px;
+        text-align: left;
+      }
+
+      .brand-tagline {
+        color: #fff;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        margin: 0;
+        text-align: left;
+        max-width: 700px;
+      }
+
+      .navigation-box {
+        background: transparent;
+        padding: 0;
+        width: 260px;
+        min-height: 190px;
+      }
+
+      .navigation-box h4 {
+        margin: 0 0 18px;
+        color: #fff;
+        font-size: clamp(1.2rem, 2vw, 1.8rem);
+      }
+
+      .navigation-box a {
+        display: block;
+        margin-bottom: 10px;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1rem;
+      }
+
+      @media (max-width: 720px) {
+        .header-bar {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .nav {
+          order: 3;
+          width: 100%;
+          flex-wrap: wrap;
+          gap: 14px 20px;
+        }
+
+        .hero {
+          min-height: 75vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header-bar">
+      <div class="brand">FKJODGE COLLECTION</div>
+
+      <nav class="nav" aria-label="Main navigation">
+        <a href="project.html">signup</a>
+        <a href="home.html">Home</a>
+        <a href="TV.html">TV Shows</a>
+        <a href="Movies.html">Movies</a>
+        <a href="profile.html">Profile & Watchlist</a>
+      </nav>
+
+      <button class="signup-btn" type="button">Sign Up</button>
+    </header>
+
+    <main class="hero">
+      <div class="hero-content">
+        <h1>
+          A Platform for discovering Nigeria movies. Free movie anytime anywhere
+        </h1>
+        <h2>Enter your email address to create an account.</h2>
+
+        <div class="email-box">
+          <input
+            type="email"
+            placeholder="Enter your email address"
+            aria-label="Email address"
+          />
+          <button class="cta-btn" type="button">Get Started</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="trending-section">
+      <h3 class="trending-header">Trending Now</h3>
+      <img class="trending-image" src="group 5 (3).png" alt="" />
+    </section>
+
+    <section class="join-wrap">
+      <h3 class="join-header">More Reason To Join</h3>
+      <div class="join-row">
+        <div class="join-section">
+          <p class="join-note">
+            <strong>Enjoy on your TV</strong>
+            Watch on your smart TVs, PlayStation, Xbox, Chromecast, Apple TV,
+            Blu-ray players, and more.
+          </p>
+        </div>
+
+        <div class="join-section">
+          <p class="join-note">
+            <strong>Download your shows to watch offline</strong>
+            Save your favourites easily and always have something to watch.
+          </p>
+        </div>
+
+        <div class="join-section">
+          <p class="join-note">
+            <strong>Watch everywhere</strong>
+            Stream unlimited movies and TV shows on your phone, tablet, laptop,
+            and TV.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-section">
+      <div class="brand-row">
+        <div class="brand-copy">
+          <h3 class="brand-heading">FKJODGE COLLECTION</h3>
+          <p class="brand-tagline">
+            The home of Great Nigeria Films. Where Nigeria Stories Come Alive
+          </p>
+        </div>
+
+        <div class="navigation-box">
+          <h4>Navigation</h4>
+          <a href="home.html">Home</a>
+          <a href="#">Sign Up</a>
+          <a href="#">TV Shows</a>
+          <a href="#">Movies</a>
+          <a href="#">Profile &amp; Watchlist</a>
+        </div>
+
+        <div class="service-box">
+          <h4>Service</h4>
+          <a href="#">Watch Movies</a>
+          <a href="#">Browse Nigerian</a>
+          <a href="#">Film</a>
+          <a href="#">Create My List</a>
+          <a href="#">Help Center</a>
+        </div>
+
+        <div class="quick-links-box">
+          <h4>Quick Links</h4>
+          <a href="#">About Us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms &amp; Conditions</a>
+        </div>
+
+        <div class="connect-box">
+          <h4>Let's Connect</h4>
+          <div class="connect-icons">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Instagram">◎</a>
+            <a href="#" aria-label="Twitter">x</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
